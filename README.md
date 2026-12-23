@@ -1,48 +1,28 @@
-# AlgarismosRomanos-CPP
+# RomanNumeralConverter
 
-## Índice
+[pt_BR]()
 
-- [Compilando](#compilando)
-- [Uso](#uso)
-- [Arquitetura](#arquitetura)
-- [Observações](#observações)
+## What is this project?
 
-## Compilando
+A header only c++ library to convert between decimal numbers and roman numerals, and a executable that can be called from the command line
 
-`cmake -B build` e `cmake --build build`
+## Dependencies
 
-## Uso
+- cmake
+- build system [make, ninja, xcode, visual studio]
+- c++ compiler [clang, gcc, msvc]
 
- `./build/romano <numero>`  ou `.\build\romano.exe <numero>` para converter um número decimal para algarismos romanos
- 
- `./build/romano <string>` ou `.\build\romano.exe <string>` para converter algarismos romanos para um número decimal
+## Compiling
 
-O algoritmo suporta números maiores que 3999 usando _ (underscore). Eg. _XX retorna 10010 e _VM retorna 6000
+`cmake -B build`, `cmake --build build` and `cmake --install build`
 
-O maior número suportado pelo algoritmo é 3.999.999 (três milhões, novecentos e noventa e nove mil, novecentos e noventa e nove) em ambas as direções
+## Executing
 
-Para utlizar outro caractere no lugar de _ (underscore) passe um objeto `Opcao` para o construtor de `Configuracao`
+### Command
 
-## Arquitetura
+`rnc [options] value` or `rnc.exe [options] value`
 
-`configuracao/Configuracao.hpp` declara a classe de configuração da aplicação e um struct com os valores que podem ser configurados
+### Options
 
-`configuracao/Configuracao.cpp` define a classe de configuração com os valores recebidos pelo construtor, ou valores padrão
-
-`conversores/DeRomano.hpp` e `conversores/DeRomano.cpp` declara e define a classe que converte números de romano para decimal
-
-`conversores/ParaRomano.hpp` e `conversores/ParaRomano.cpp` declara e define a classe que converte números de decimal para romano
-
-`strings/Strings.hpp` declara strings que são usadas pela aplicação
-
-`strings/Strings_pt_BR.cpp` define strings localizadas em português brasileiro
-
-`validador/Validador.hpp` e `validador/Validador.cpp` declara e define a classe que válida a entrada do usuário
-
-`Main.cpp` ponto de entrada da aplicação
-
-## Observações
-
-O algoritmo em conversores/DeRomano.cpp assume que a entrada passada para o método foi validada
-
-Usar um caractere que tem um significado especial no regex como o valor do vinculum quebra o regex
+- `-d` converts a decimal input to a roman numeral
+- `-r` converts a roman numeral to decimal

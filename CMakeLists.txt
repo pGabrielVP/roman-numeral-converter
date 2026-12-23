@@ -1,26 +1,35 @@
 cmake_minimum_required(VERSION 3.31)
 
-project(Romano)
-
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED on)
-
-add_executable(romano)
-
-target_sources(romano
-    PRIVATE
-        Main.cpp
-        configuracao/Configuracao.cpp
-        strings/Strings_pt_BR.cpp
+project(RomanNumeralConverter
+  VERSION 1.0.0
 )
 
-add_subdirectory(conversores)
-add_subdirectory(validador)
+option(RNC_BUILD_UTILITIES "Build the rnc executable" ON)
 
-target_link_libraries(romano
-    PRIVATE
-        conversores
-        validador
+add_subdirectory(RNCLib)
+
+include(GNUInstallDirs)
+
+if(RNC_BUILD_UTILITIES)
+  add_subdirectory(RNCBin)
+endif()
+
+install(
+  EXPORT RNCTargets
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/RNC
+  NAMESPACE RNC::
 )
 
-include_directories(constants)
+install(
+  FILES
+    cmake/RNCConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/RNCConfigVersion.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/RNC
+)
+
+include(CMakePackageConfigHelpers)
+
+write_basic_package_version_file(
+  ${CMAKE_CURRENT_BINARY_DIR}/RNCConfigVersion.cmake
+  COMPATIBILITY ExactVersion
+)

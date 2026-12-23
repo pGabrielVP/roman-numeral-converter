@@ -1,7 +1,0 @@
-- [x] adicionar cmake
-- [x] refatorar conversores/ e validador/ para uma biblioteca
-- [ ] adicionar testes
-- [ ] traduzir projeto para inglês
-- [ ] traduzir README para inglês
-- [ ] melhorar localização / adicionar novas localizações
-- [ ] adicionar classe de configuração
