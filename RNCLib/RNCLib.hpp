@@ -3,6 +3,7 @@
 #include <unordered_map>
 #include <string_view>
 #include <stdexcept>
+#include <cstddef>
 #include <cstdint>
 #include <utility>
 #include <string>

@@ -12,5 +12,6 @@ target_sources(RNCLib
 install(
     TARGETS RNCLib
     EXPORT RNCTargets
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/RNC
     FILE_SET HEADERS
 )

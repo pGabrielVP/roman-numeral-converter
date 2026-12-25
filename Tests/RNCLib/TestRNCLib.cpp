@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include <fstream>
+#include <cstddef>
 #include <cstdint>
 #include <string>
 
@@ -53,13 +53,10 @@ TEST_CASE("rejectValueLowerThanOne", "[decimal][boundaries]"){
     REQUIRE_THROWS(rnc::decimalToRoman(0));
 }
 TEST_CASE("testFullRange", "[.][slow][decimal][roman]"){
-    std::ifstream file("testCases.txt");
-    REQUIRE(file.is_open());
-    std::uint32_t input;
-    while (file >> input) {
-        std::string roman = rnc::decimalToRoman(input);
+    for (size_t i = 1; i < 4000000; ++i){
+        std::string roman = rnc::decimalToRoman(i);
         std::uint32_t decimal  = rnc::romanToDecimal(roman);
-        INFO("Input: " << input << "\nRoman: " << roman << "\nDecimal:" << decimal);
-        REQUIRE(decimal == input);
+        INFO("Input: " << i << "\nRoman: " << roman << "\nDecimal:" << decimal);
+        REQUIRE(decimal == i);
     }
 }
