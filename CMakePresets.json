@@ -1,0 +1,36 @@
+{
+    "version": 4,
+    "configurePresets": [
+        {
+            "name": "development",
+            "displayName": "Development Preset",
+            "description": "Preset to be use during development",
+            "binaryDir": "${sourceDir}/build",
+            "installDir": "${sourceDir}/install",
+            "cacheVariables": {
+                "RNC_BUILD_UTILITIES": "ON",
+                "RNC_BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "skip-executable",
+            "displayName": "Skip Executable Preset",
+            "description": "Preset to skip building the executable",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "RNC_BUILD_UTILITIES": "OFF",
+                "RNC_BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "skip-executable-and-tests",
+            "displayName": "Skip Executable and Tests Preset",
+            "description": "Preset to skip building the executable and tests",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "RNC_BUILD_UTILITIES": "OFF",
+                "RNC_BUILD_TESTING": "OFF"
+            }
+        }
+    ]
+}

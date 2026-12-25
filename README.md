@@ -13,8 +13,12 @@ A header only c++ library to convert between decimal numbers and roman numerals,
 - c++ compiler [clang, gcc, msvc]
 
 ## Compiling
-
-`cmake -B build`, `cmake --build build` and `cmake --install build`
+1. Pick one
+    - `cmake -B build`  to compile everything
+    - `cmake --preset skip-executable` to build tests but skip the executable
+    - `cmake --preset skip-executable-and-tests` to skip building tests and the executable
+2. `cmake --build build` 
+3. `cmake --install build`
 
 ## Executing
 

@@ -5,14 +5,20 @@ project(RomanNumeralConverter
 )
 
 option(RNC_BUILD_UTILITIES "Build the rnc executable" ON)
+option(RNC_BUILD_TESTING "Enable testing and build tests" ON)
 
 add_subdirectory(RNCLib)
-
-include(GNUInstallDirs)
 
 if(RNC_BUILD_UTILITIES)
   add_subdirectory(RNCBin)
 endif()
+
+if(RNC_BUILD_TESTING)
+  enable_testing()
+  add_subdirectory(Tests)
+endif()
+
+include(GNUInstallDirs)
 
 install(
   EXPORT RNCTargets

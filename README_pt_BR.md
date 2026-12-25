@@ -12,7 +12,12 @@ Uma biblioteca de cabeçalho c++ para converter entre números decimais e romano
 
 ## Compilando
 
-`cmake -B build`, `cmake --build build` e `cmake --install build`
+1. Escolha um
+    - `cmake -B build` compila todo o projeto
+    - `cmake --preset skip-executable` compila testes mas não o executável
+    - `cmake --preset skip-executable-and-tests` não compila os testes nem o executável
+2. `cmake --build build` 
+3. `cmake --install build`
 
 ## Executando
 
